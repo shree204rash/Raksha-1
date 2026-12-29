@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 16px; color: #333; }
+    .container { max-width: 480px; margin: auto; }
+    h2 { text-align: center; color: #2c3e50; }
+    .summary-cards { display: flex; gap: 10px; margin-bottom: 20px; }
+    .card { flex: 1; background: white; padding: 12px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    .card h4 { margin: 0 0 6px; font-size: 13px; color: #777; }
+    .income { color: #27ae60; font-weight: bold; }
+    .expense { color: #e74c3c; font-weight: bold; }
+    .balance { color: #2980b9; font-weight: bold; }
+    .form-box, .history-box { background: white; padding: 16px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+    input, select, button { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    button { background-color: #2c3e50; color: white; font-weight: bold; border: none; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>My Expense Tracker</h2>
+    <div class="summary-cards">
+      <div class="card"><h4>Income</h4><div class="income">₹5,000</div></div>
+      <div class="card"><h4>Expense</h4><div class="expense">₹610</div></div>
+      <div class="card"><h4>Balance</h4><div class="balance">₹4,390</div></div>
+    </div>
+    <div class="form-box">
+      <h3>Add Transaction</h3>
+      <select><option value="EXPENSE">Expense</option><option value="INCOME">Income</option></select>
+      <select><option value="Food">Food</option><option value="Travel">Travel</option><option value="College">College</option><option value="Shopping">Shopping</option></select>
+      <input type="number" placeholder="Amount (₹)" required>
+      <input type="text" placeholder="Note (e.g., Canteen lunch)">
+      <button type="button">Save Transaction</button>
+    </div>
+    <div class="history-box">
+      <h3>Recent Transactions</h3>
+      <table>
+        <tr><th>Category</th><th>Note</th><th>Amount</th></tr>
+        <tr><td>Food</td><td>Evening snacks</td><td class="expense">-₹180</td></tr>
+        <tr><td>College</td><td>Record book</td><td class="expense">-₹250</td></tr>
+        <tr><td>Travel</td><td>Bus ticket</td><td class="expense">-₹60</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
