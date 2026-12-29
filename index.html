@@ -25,21 +25,31 @@
   <div class="container">
     <h2>My Expense Tracker</h2>
     <div class="summary-cards">
-      <div class="card"><h4>Income</h4><div class="income">₹5,000</div></div>
-      <div class="card"><h4>Expense</h4><div class="expense">₹610</div></div>
-      <div class="card"><h4>Balance</h4><div class="balance">₹4,390</div></div>
+      <div class="card"><h4>Income</h4><div id="totalIncome" class="income">₹5,000</div></div>
+      <div class="card"><h4>Expense</h4><div id="totalExpense" class="expense">₹610</div></div>
+      <div class="card"><h4>Balance</h4><div id="totalBalance" class="balance">₹4,390</div></div>
     </div>
+
     <div class="form-box">
       <h3>Add Transaction</h3>
-      <select><option value="EXPENSE">Expense</option><option value="INCOME">Income</option></select>
-      <select><option value="Food">Food</option><option value="Travel">Travel</option><option value="College">College</option><option value="Shopping">Shopping</option></select>
-      <input type="number" placeholder="Amount (₹)" required>
-      <input type="text" placeholder="Note (e.g., Canteen lunch)">
-      <button type="button">Save Transaction</button>
+      <select id="type">
+        <option value="EXPENSE">Expense</option>
+        <option value="INCOME">Income</option>
+      </select>
+      <select id="category">
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="College">College</option>
+        <option value="Shopping">Shopping</option>
+      </select>
+      <input type="number" id="amount" placeholder="Amount (₹)" required>
+      <input type="text" id="note" placeholder="Note (e.g., Dinner)">
+      <button type="button" onclick="addTransaction()">Save Transaction</button>
     </div>
+
     <div class="history-box">
       <h3>Recent Transactions</h3>
-      <table>
+      <table id="historyTable">
         <tr><th>Category</th><th>Note</th><th>Amount</th></tr>
         <tr><td>Food</td><td>Evening snacks</td><td class="expense">-₹180</td></tr>
         <tr><td>College</td><td>Record book</td><td class="expense">-₹250</td></tr>
@@ -47,5 +57,41 @@
       </table>
     </div>
   </div>
+
+  <script>
+    let income = 5000;
+    let expense = 610;
+
+    function addTransaction() {
+      const type = document.getElementById('type').value;
+      const category = document.getElementById('category').value;
+      const amount = parseFloat(document.getElementById('amount').value);
+      const note = document.getElementById('note').value || category;
+
+      if (!amount || amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+      }
+
+      if (type === 'INCOME') {
+        income += amount;
+      } else {
+        expense += amount;
+      }
+
+      document.getElementById('totalIncome').innerText = '₹' + income.toLocaleString();
+      document.getElementById('totalExpense').innerText = '₹' + expense.toLocaleString();
+      document.getElementById('totalBalance').innerText = '₹' + (income - expense).toLocaleString();
+
+      const table = document.getElementById('historyTable');
+      const row = table.insertRow(1);
+      const sign = type === 'INCOME' ? '+₹' : '-₹';
+      const cssClass = type === 'INCOME' ? 'income' : 'expense';
+      row.innerHTML = `<td>${category}</td><td>${note}</td><td class="${cssClass}">${sign}${amount}</td>`;
+
+      document.getElementById('amount').value = '';
+      document.getElementById('note').value = '';
+    }
+  </script>
 </body>
 </html>
